@@ -30,7 +30,8 @@
                         background: var(--pink); padding: 6px 26px 4px; transform: rotate(-3deg); border: 4px solid #000;
                         box-shadow: 5px 5px 0 #000; letter-spacing: 0.02em; }
 
-      /* INFOGRAFIK PACE */
+      /* INFOGRAFIK PACE (diskala 85%) */
+      .sc { position: absolute; inset: 0; transform: scale(0.85); transform-origin: 540px 300px; }
       .card { position: absolute; left: 120px; width: 840px; top: 300px; background: rgba(10,10,12,.86);
               border: 4px solid #000; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.45); padding: 22px 26px 24px; }
       .card .top { display: flex; align-items: center; gap: 14px; }
@@ -94,7 +95,7 @@
 
       <!-- INFOGRAFIK PACE A: maksud pace + kereta vs larian (6.83 - 19.30) -->
       <div id="paceA" class="clip" data-start="6.83" data-duration="12.47" data-track-index="3">
-        <div class="card">
+        <div class="sc"><div class="card">
           <div class="top"><span class="badge">1</span><span class="ttl">PACE</span><span class="eq">= kelajuan larian</span></div>
           <div class="def">Pace = masa (minit) untuk lari sejauh 1KM</div>
           <div class="vs">
@@ -112,12 +113,12 @@
               <div class="v">PACE <b>KECIL</b><br>= LAGI LAJU</div>
             </div>
           </div>
-        </div>
+        </div></div>
       </div>
 
       <!-- INFOGRAFIK PACE B: contoh pace 8 / 6 / 4 (19.30 - 35.22) -->
       <div id="paceB" class="clip" data-start="19.30" data-duration="15.92" data-track-index="4">
-        <div class="card tbl">
+        <div class="sc"><div class="card tbl">
           <div class="hdr"><span>Contoh pace &middot; <em>masa untuk lari 1KM</em></span></div>
           <div class="row" id="r8"><div class="pc"><small>PACE</small>8</div>
             <div class="trk"><div class="bar" id="b8" style="width:100%;background:var(--orange)"><span id="t8">8 MINIT</span></div></div></div>
@@ -127,7 +128,7 @@
             <div class="trk"><div class="bar" id="b4" style="width:50%;background:var(--neon)"><span>&#8804;4 MINIT</span></div>
               <div class="note" id="n4" style="left:54%"><span id="n4a" style="color:var(--neon)">LAJU GILA!</span><br><span id="n4b">LEVEL ATLET</span></div></div></div>
           <div class="foot" id="foot"><svg viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Pace lagi kecil = larian lagi laju</div>
-        </div>
+        </div></div>
       </div>
 
       <!-- PILLS (scene tanpa infografik) -->
