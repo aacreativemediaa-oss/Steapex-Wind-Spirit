@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-latin.woff2") format("woff2"); font-weight: 400; font-display: block; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat-latin.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+      :root { --pink: #ff2e7e; --neon: #c6ff00; --yellow: #ffd400; --red: #ff3b30; --orange: #ff8a00;
+              --font-display: "Anton", sans-serif; --font-label: "Montserrat", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      video.main { object-fit: cover; }
+      .display { font-family: var(--font-display); text-transform: uppercase; line-height: 1.0; color: #fff;
+                 -webkit-text-stroke: 6px #000; paint-order: stroke fill; }
+      .lbl { font-family: var(--font-label); font-weight: 900; text-transform: uppercase; }
+
+      /* HOOK: chip 30px + headline 75px (2 baris: neon / putih) + sub-headline 40px atas blok pink condong */
+      #hook .chip { position: absolute; top: 330px; left: 120px; right: 120px; text-align: center; }
+      #hook .chip span { display: inline-block; background: var(--yellow); color: #000; font-size: 30px; padding: 8px 22px 7px;
+                         border-radius: 999px; border: 4px solid #000; box-shadow: 4px 4px 0 #000; }
+      #hook .h { position: absolute; top: 410px; left: 120px; right: 120px; text-align: center; font-size: 75px; }
+      #hook .h div { display: block; }
+      #hook .h .l1 { color: var(--neon); }
+      #hook .sub { position: absolute; top: 670px; left: 120px; right: 120px; text-align: center; }
+      #hook .sub span { display: inline-block; font-family: var(--font-display); font-size: 40px; color: #fff; text-transform: uppercase;
+                        background: var(--pink); padding: 6px 26px 4px; transform: rotate(-3deg); border: 4px solid #000;
+                        box-shadow: 5px 5px 0 #000; letter-spacing: 0.02em; }
+
+      /* INFOGRAFIK PACE (diskala 85%) */
+      .sc { position: absolute; inset: 0; transform: scale(0.85); transform-origin: 540px 300px; }
+      .card { position: absolute; left: 120px; width: 840px; top: 300px; background: rgba(10,10,12,.86);
+              border: 4px solid #000; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.45); padding: 22px 26px 24px; }
+      .card .top { display: flex; align-items: center; gap: 14px; }
+      .badge { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%;
+               background: var(--pink); color: #fff; font-family: var(--font-display); font-size: 34px; border: 3px solid #fff; }
+      .card .ttl { font-family: var(--font-display); font-size: 75px; line-height: 1; color: var(--neon); }
+      .card .eq { font-family: var(--font-display); font-size: 40px; line-height: 1; color: #fff; text-transform: uppercase; }
+      .card .def { font-family: var(--font-label); font-weight: 800; font-size: 24px; color: rgba(255,255,255,.8);
+                   text-transform: uppercase; letter-spacing: .04em; margin-top: 10px; }
+      .vs { display: flex; gap: 14px; margin-top: 18px; align-items: stretch; height: 184px; overflow: hidden; }
+      .vs .col { flex: 1; border-radius: 18px; padding: 14px 16px 16px; background: rgba(255,255,255,.08); border: 3px solid rgba(255,255,255,.22); }
+      .vs .col.hl { border-color: var(--neon); background: rgba(198,255,0,.12); }
+      .vs .col .k { font-family: var(--font-label); font-weight: 900; font-size: 22px; color: rgba(255,255,255,.85); letter-spacing: .06em; display: flex; align-items: center; gap: 10px; }
+      .vs .col .k svg { width: 40px; height: 40px; }
+      .vs .col .v { font-family: var(--font-display); font-size: 44px; line-height: 1.05; color: #fff; margin-top: 8px; text-transform: uppercase; }
+      .vs .col .v b { font-weight: 400; color: var(--yellow); }
+      .vs .col.hl .v b { color: var(--neon); }
+      .vs .mid { align-self: center; font-family: var(--font-display); font-size: 36px; color: var(--pink); }
+
+      .tbl .hdr { font-family: var(--font-label); font-weight: 900; font-size: 25px; color: #fff; letter-spacing: .05em; text-transform: uppercase;
+                  display: flex; justify-content: space-between; align-items: center; }
+      .tbl .hdr em { font-style: normal; color: var(--neon); }
+      .row { display: flex; align-items: center; gap: 14px; margin-top: 16px; height: 82px; overflow: hidden; }
+      .row .pc { width: 168px; flex: none; font-family: var(--font-display); font-size: 50px; line-height: 1; color: #fff; }
+      .row .pc small { font-family: var(--font-label); font-weight: 900; font-size: 24px; color: rgba(255,255,255,.75); display: block; letter-spacing: .08em; }
+      .row .trk { flex: 1; position: relative; height: 62px; }
+      .row .bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 12px; transform-origin: 0 50%; display: flex; align-items: center; padding-left: 16px;
+                  font-family: var(--font-display); font-size: 36px; color: #000; white-space: nowrap; }
+      .row .note { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--font-label); font-weight: 900; font-size: 22px;
+                   color: #fff; text-transform: uppercase; line-height: 1.15; white-space: nowrap; }
+      .foot { margin-top: 18px; display: flex; align-items: center; gap: 12px; font-family: var(--font-label); font-weight: 900; font-size: 24px;
+                   color: #000; background: var(--neon); border-radius: 12px; padding: 0 16px; height: 52px; overflow: hidden; text-transform: uppercase; }
+      .foot svg { width: 30px; height: 30px; flex: none; }
+
+      #hook .ban { position: absolute; top: 590px; left: 120px; right: 120px; display: flex; justify-content: center; gap: 12px; }
+      #hook .ban span { display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: #fff; font-family: var(--font-label); font-weight: 900;
+                        font-size: 30px; line-height: 1; padding: 11px 18px 10px; border-radius: 999px; border: 4px solid #000; box-shadow: 4px 4px 0 #000; text-transform: uppercase; }
+      #hook .ban svg { width: 26px; height: 26px; }
+      .pinb svg { width: 30px; height: 30px; }
+      .km { display: flex; align-items: baseline; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+      .km .y { color: var(--yellow); }
+      .segs { display: flex; gap: 6px; margin-top: 12px; }
+      .seg { flex: 1; height: 26px; border-radius: 6px; background: rgba(255,255,255,.15); overflow: hidden; }
+      .seg i { display: block; height: 100%; width: 100%; background: var(--yellow); transform-origin: 0 50%; }
+      .seglbl { margin-top: 8px; font-family: var(--font-label); font-weight: 900; font-size: 22px; color: var(--yellow); letter-spacing: .06em; }
+      #tbl { margin-top: 18px; }
+      .note { margin-top: 10px; font-family: var(--font-label); font-weight: 700; font-size: 20px; color: rgba(255,255,255,.75); }
+      .foot.pk { background: var(--pink); color: #fff; }
+      /* PILLS: Montserrat Black 30px, y=480 / 552 / 624 */
+      .pill { position: absolute; left: 0; right: 0; text-align: center; }
+      .pill span { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-label); font-weight: 900; font-size: 30px;
+                   line-height: 1; text-transform: uppercase; padding: 13px 26px 12px; border-radius: 999px; border: 4px solid #000;
+                   box-shadow: 4px 4px 0 #000; }
+      .pill i { display: inline-flex; width: 30px; height: 30px; }
+      .pill i svg { width: 100%; height: 100%; }
+      .c-g span { background: var(--neon); color: #000; }
+      .c-y span { background: var(--yellow); color: #000; }
+      .c-p span { background: var(--pink); color: #fff; }
+      .c-r span { background: var(--red); color: #fff; }
+      .c-w span { background: #fff; color: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55.0" data-fps="60" data-width="1080" data-height="1920">
+      <!-- VIDEO ASAL (tidak diubah) + AUDIO ASAL 100% -->
+      <video id="main" class="clip main" src="assets/src/main.mp4" data-start="0" data-duration="55.0" data-media-start="0" data-track-index="0" muted playsinline></video>
+      <audio id="orig" src="assets/audio/orig.wav" data-start="0" data-duration="55.0" data-media-start="0" data-volume="1"></audio>
+
+      <!-- HOOK 0 - 6.37 -->
+      <div id="hook" class="clip" data-start="0" data-duration="6.37" data-track-index="2">
+        <div class="chip"><span class="lbl">Walkway Taman Botani Perdana</span></div>
+        <div class="h display"><div class="l1">TAK BOLEH JOGGING</div><div class="l2">DEKAT WALKWAY NI!</div></div>
+        <div class="ban"><span id="ban1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="3"/><path d="M6 18L18 6" stroke="#fff" stroke-width="3"/></svg>JOGGING</span><span id="ban2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="3"/><path d="M6 18L18 6" stroke="#fff" stroke-width="3"/></svg>BASIKAL</span><span id="ban3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="3"/><path d="M6 18L18 6" stroke="#fff" stroke-width="3"/></svg>SKATEBOARD</span></div>
+        <div class="sub"><span>Hanya jalan &amp; briskwalk</span></div>
+      </div>
+
+      <!-- INFOGRAFIK JARAK & PACE (15.63 - 31.55) -->
+      <div id="info" class="clip" data-start="15.63" data-duration="15.92" data-track-index="3">
+        <div class="sc"><div class="card">
+          <div class="top"><span class="badge pinb"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg></span>
+            <div><div class="def" style="margin-top:0">Jarak walkway (sehala)</div><div class="ttl" id="d626">626 METER</div></div></div>
+          <div class="km" id="km"><span class="eq">BRISKWALK 5KM</span><span class="eq">=</span><span class="eq y" id="x8">ULANG-ALIK 8 KALI</span></div>
+          <div class="segs" id="segs"><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div></div>
+          <div class="seglbl" id="seglbl">8 &times; 626M &asymp; 5KM</div>
+          <div class="tbl" id="tbl">
+            <div class="hdr"><span>Anggaran masa 5KM &middot; <em>ikut pace</em></span></div>
+            <div class="row" id="r12"><div class="pc"><small>PACE</small>12</div>
+              <div class="trk"><div class="bar" id="b12" style="width:100%;background:var(--yellow)">&plusmn;60 MINIT</div></div></div>
+            <div class="row" id="r10"><div class="pc"><small>PACE</small>10</div>
+              <div class="trk"><div class="bar" id="b10" style="width:83%;background:var(--neon)">&plusmn;50 MINIT</div></div></div>
+            <div class="note">*Anggaran. Briskwalk &asymp; 4.8&ndash;6.4 km/j (AHA) = pace 9&ndash;12 min/km</div>
+          </div>
+          <div class="foot pk" id="foot"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 2 1 3 2 3.5C11 9 11 5 12 2z" fill="#fff"/></svg><span>Laluan mendaki = bakar kalori &amp; berpeluh!</span></div>
+        </div></div>
+      </div>
+
+      <!-- PILLS (scene tanpa infografik) -->
+      <div id="pg0" class="clip pills" data-start="6.37" data-duration="3.96" data-track-index="10">
+        <div class="pill c-w" id="p0_0" style="top:480px"><span>JAMBATAN PENGHUBUNG TENGAH VIRAL</span></div>
+        <div class="pill c-y" id="p0_1" style="top:552px"><span>BARU DIBUKA UNTUK PUBLIC</span></div>
+      </div>
+      <div id="pg1" class="clip pills" data-start="10.33" data-duration="5.30" data-track-index="11">
+        <div class="pill c-w" id="p1_0" style="top:480px"><span>MASUK IKUT CHECKPOINT:</span></div>
+        <div class="pill c-w" id="p1_1" style="top:552px"><span><i><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg></i>SERI NEGARA</span></div>
+        <div class="pill c-w" id="p1_2" style="top:624px"><span><i><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.6" fill="#fff"/></svg></i>TAMAN BOTANI PERDANA</span></div>
+      </div>
+      <div id="pg2" class="clip pills" data-start="31.55" data-duration="2.68" data-track-index="12">
+        <div class="pill c-w" id="p2_0" style="top:480px"><span>YANG PALING PENTING</span></div>
+        <div class="pill c-w" id="p2_1" style="top:552px"><span>KASUT YANG KORANG PAKAI</span></div>
+      </div>
+      <div id="pg3" class="clip pills" data-start="34.23" data-duration="3.36" data-track-index="13">
+        <div class="pill c-g" id="p3_0" style="top:480px"><span><i><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>PILIH YANG ADA CUSHION SUPPORTIVE</span></div>
+        <div class="pill c-w" id="p3_1" style="top:552px"><span>MACAM STEAPEX WIND SPIRIT</span></div>
+      </div>
+      <div id="pg4" class="clip pills" data-start="37.59" data-duration="2.44" data-track-index="14">
+        <div class="pill c-g" id="p4_0" style="top:480px"><span><i><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>FOAM PADAT</span></div>
+        <div class="pill c-g" id="p4_1" style="top:552px"><span><i><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>ADA SHOCK ABSORPTION</span></div>
+      </div>
+      <div id="pg5" class="clip pills" data-start="40.03" data-duration="3.68" data-track-index="15">
+        <div class="pill c-w" id="p5_0" style="top:480px"><span>BRISKWALK 5KM?</span></div>
+        <div class="pill c-g" id="p5_1" style="top:552px"><span><i><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>TUMIT & LUTUT STEADY</span></div>
+      </div>
+      <div id="pg6" class="clip pills" data-start="43.71" data-duration="4.71" data-track-index="16">
+        <div class="pill c-g" id="p6_0" style="top:480px"><span><i><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>KAIN SANGAT BREATHABLE</span></div>
+        <div class="pill c-g" id="p6_1" style="top:552px"><span><i><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>CUACA PANAS PUN KAKI RASA SEJUK</span></div>
+      </div>
+      <div id="pg7" class="clip pills" data-start="48.42" data-duration="2.99" data-track-index="17">
+        <div class="pill c-y" id="p7_0" style="top:480px"><span>HUJUNG TAHUN: HARGA MURAH SANGAT</span></div>
+        <div class="pill c-r" id="p7_1" style="top:552px"><span><i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></i>RUGI TAK GRAB!</span></div>
+      </div>
+      <div id="pg8" class="clip pills" data-start="51.41" data-duration="3.59" data-track-index="18">
+        <div class="pill c-y" id="p8_0" style="top:480px"><span><i><svg viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>PILIH WARNA & SAIZ DI BEG KUNING</span></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // HOOK
+      tl.fromTo("#hook .chip span", {opacity:0, y:-16}, {opacity:1, y:0, duration:0.25, ease:"back.out(2)"}, 0);
+      tl.fromTo("#hook .h .l1", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(2)"}, 0.05);
+      tl.fromTo("#hook .h .l2", {opacity:0, scale:0.85}, {opacity:1, scale:1, duration:0.3, ease:"back.out(2)"}, 0.2);
+      tl.set(["#ban1","#ban2","#ban3","#hook .sub span"], {opacity:0}, 0);
+      tl.fromTo("#ban1", {opacity:0, scale:0.7}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.5)", immediateRender:false}, 1.07);
+      tl.fromTo("#ban2", {opacity:0, scale:0.7}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.5)", immediateRender:false}, 1.99);
+      tl.fromTo("#ban3", {opacity:0, scale:0.7}, {opacity:1, scale:1, duration:0.22, ease:"back.out(2.5)", immediateRender:false}, 3.29);
+      tl.fromTo("#hook .sub span", {opacity:0, x:-40}, {opacity:1, x:0, duration:0.28, ease:"power3.out", immediateRender:false}, 3.90);
+
+      // INFOGRAFIK
+      tl.fromTo("#info .card", {opacity:0, y:-24}, {opacity:1, y:0, duration:0.3, ease:"power3.out"}, 15.63);
+      tl.set(["#d626","#km","#x8","#segs","#seglbl","#tbl","#r12","#r10","#foot"], {opacity:0}, 0);
+      tl.set(["#km","#segs","#seglbl","#tbl","#foot"], {display:"none"}, 0);
+      tl.set(".seg i", {scaleX:0}, 0);
+      tl.set(["#b12","#b10"], {scaleX:0}, 0);
+      tl.fromTo("#d626", {opacity:0, scale:0.8}, {opacity:1, scale:1, duration:0.25, ease:"back.out(2.5)", immediateRender:false}, 16.95);
+      tl.set("#km", {display:"flex"}, 18.43);
+      tl.fromTo("#km", {opacity:0, y:-10}, {opacity:1, y:0, duration:0.25, immediateRender:false}, 18.43);
+      tl.set(["#segs","#seglbl"], {display:"flex"}, 20.24);
+      tl.fromTo("#x8", {opacity:0, x:-14}, {opacity:1, x:0, duration:0.22, immediateRender:false}, 20.24);
+      tl.to("#segs", {opacity:1, duration:0.15}, 20.24);
+      tl.to(".seg i", {scaleX:1, duration:0.18, stagger:0.17, ease:"none"}, 21.47);
+      tl.to("#seglbl", {opacity:1, duration:0.2}, 22.9);
+      tl.set("#tbl", {display:"block"}, 23.60);
+      tl.to("#tbl", {opacity:1, duration:0.2}, 23.60);
+      tl.to("#r12", {opacity:1, duration:0.2}, 23.60);
+      tl.to("#b12", {scaleX:1, duration:0.45, ease:"power2.out"}, 23.60);
+      tl.to("#r10", {opacity:1, duration:0.2}, 24.4);
+      tl.to("#b10", {scaleX:1, duration:0.45, ease:"power2.out"}, 24.4);
+      tl.set("#foot", {display:"flex"}, 27.06);
+      tl.fromTo("#foot", {opacity:0, y:-8}, {opacity:1, y:0, duration:0.25, ease:"power3.out", immediateRender:false}, 27.06);
+      tl.fromTo("#foot", {scale:1}, {scale:1.05, duration:0.15, yoyo:true, repeat:1, immediateRender:false}, 29.99);
+
+      // PILLS
+      tl.set("#p0_0",{opacity:0},0);
+      tl.fromTo("#p0_0",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},6.37);
+      tl.set("#p0_1",{opacity:0},0);
+      tl.fromTo("#p0_1",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},8.83);
+      tl.set("#p1_0",{opacity:0},0);
+      tl.fromTo("#p1_0",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},10.33);
+      tl.set("#p1_1",{opacity:0},0);
+      tl.fromTo("#p1_1",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},12.80);
+      tl.set("#p1_2",{opacity:0},0);
+      tl.fromTo("#p1_2",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},14.51);
+      tl.set("#p2_0",{opacity:0},0);
+      tl.fromTo("#p2_0",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},31.55);
+      tl.set("#p2_1",{opacity:0},0);
+      tl.fromTo("#p2_1",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},32.74);
+      tl.set("#p3_0",{opacity:0},0);
+      tl.fromTo("#p3_0",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},34.23);
+      tl.set("#p3_1",{opacity:0},0);
+      tl.fromTo("#p3_1",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},36.29);
+      tl.set("#p4_0",{opacity:0},0);
+      tl.fromTo("#p4_0",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},37.59);
+      tl.set("#p4_1",{opacity:0},0);
+      tl.fromTo("#p4_1",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},38.91);
+      tl.set("#p5_0",{opacity:0},0);
+      tl.fromTo("#p5_0",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},40.03);
+      tl.set("#p5_1",{opacity:0},0);
+      tl.fromTo("#p5_1",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},41.94);
+      tl.set("#p6_0",{opacity:0},0);
+      tl.fromTo("#p6_0",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},43.71);
+      tl.set("#p6_1",{opacity:0},0);
+      tl.fromTo("#p6_1",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},45.35);
+      tl.set("#p7_0",{opacity:0},0);
+      tl.fromTo("#p7_0",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},48.42);
+      tl.set("#p7_1",{opacity:0},0);
+      tl.fromTo("#p7_1",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},50.34);
+      tl.set("#p8_0",{opacity:0},0);
+      tl.fromTo("#p8_0",{opacity:0,y:14,scale:0.9},{opacity:1,y:0,scale:1,duration:0.22,ease:"back.out(2.2)",immediateRender:false},51.41);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
