@@ -1,0 +1,98 @@
+{
+  "format": "C (video siap, overlay sahaja)",
+  "duration": 58.6,
+  "overlays": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 7.09
+    },
+    {
+      "id": "info",
+      "start": 17.09,
+      "end": 31.45
+    },
+    {
+      "id": "pg0",
+      "start": 7.09,
+      "end": 10.69,
+      "pills": [
+        "WALKWAY TENGAH VIRAL",
+        "BARU DIBUKA UNTUK PUBLIC"
+      ]
+    },
+    {
+      "id": "pg1",
+      "start": 10.69,
+      "end": 17.09,
+      "pills": [
+        "MASUK IKUT CHECKPOINT:",
+        "SERI NEGARA",
+        "TAMAN BOTANI PERDANA"
+      ]
+    },
+    {
+      "id": "pg2",
+      "start": 31.45,
+      "end": 35.75,
+      "pills": [
+        "YANG PALING PENTING",
+        "PAKAI KASUT CUSHION SUPPORTIVE"
+      ]
+    },
+    {
+      "id": "pg3",
+      "start": 35.75,
+      "end": 38.27,
+      "pills": [
+        "TUMIT TAK PEDIH NAK BRISKWALK"
+      ]
+    },
+    {
+      "id": "pg4",
+      "start": 38.27,
+      "end": 43.21,
+      "pills": [
+        "CONTOH: STEAPEX WIND SPIRIT",
+        "FOAM TAPAK PADAT",
+        "ADA SHOCK ABSORPTION"
+      ]
+    },
+    {
+      "id": "pg5",
+      "start": 43.21,
+      "end": 47.07,
+      "pills": [
+        "BRISKWALK 5KM?",
+        "TUMIT & LUTUT STEADY"
+      ]
+    },
+    {
+      "id": "pg6",
+      "start": 47.07,
+      "end": 52.12,
+      "pills": [
+        "KAIN SANGAT BREATHABLE",
+        "CUACA PANAS PUN TAPAK KAKI SEJUK"
+      ]
+    },
+    {
+      "id": "pg7",
+      "start": 52.12,
+      "end": 55.33,
+      "pills": [
+        "HUJUNG TAHUN: HARGA PALING MURAH",
+        "RUGI TAK GRAB!"
+      ]
+    },
+    {
+      "id": "pg8",
+      "start": 55.33,
+      "end": 58.6,
+      "pills": [
+        "PILIH WARNA DI BEG KUNING",
+        "SEBELUM SAIZ SOLD OUT!"
+      ]
+    }
+  ]
+}
