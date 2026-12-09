@@ -1,0 +1,94 @@
+{
+  "format": "C (video siap, overlay sahaja)",
+  "duration": 72.6,
+  "overlays": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 6.83
+    },
+    {
+      "id": "paceA",
+      "start": 6.83,
+      "end": 19.3
+    },
+    {
+      "id": "paceB",
+      "start": 19.3,
+      "end": 35.22
+    },
+    {
+      "id": "pg0",
+      "start": 35.22,
+      "end": 41.04,
+      "pills": [
+        "PACE PENTING KE?",
+        "SEBENARNYA TAK PENTING",
+        "TERUTAMA UNTUK BEGINNERS"
+      ]
+    },
+    {
+      "id": "pg1",
+      "start": 41.04,
+      "end": 45.06,
+      "pills": [
+        "ADA ELEMEN LEBIH PENTING",
+        "KASUT YANG KORANG PAKAI"
+      ]
+    },
+    {
+      "id": "pg2",
+      "start": 45.06,
+      "end": 48.88,
+      "pills": [
+        "KASUT TAPAK KERAS",
+        "TAPAK KAKI CEPAT PEDIH"
+      ]
+    },
+    {
+      "id": "pg3",
+      "start": 48.88,
+      "end": 54.32,
+      "pills": [
+        "CUSHION SUPPORTIVE",
+        "FOAM PADAT & SERAP HENTAKAN"
+      ]
+    },
+    {
+      "id": "pg4",
+      "start": 54.32,
+      "end": 60.64,
+      "pills": [
+        "BERAT 100KG+ PUN OK",
+        "TAPAK KAKI & LUTUT SELESA"
+      ]
+    },
+    {
+      "id": "pg5",
+      "start": 60.64,
+      "end": 65.48,
+      "pills": [
+        "KAIN BREATHABLE",
+        "SELESA PAGI SAMPAI PETANG"
+      ]
+    },
+    {
+      "id": "pg6",
+      "start": 65.48,
+      "end": 69.7,
+      "pills": [
+        "HARGA TENGAH PROMO",
+        "PALING MURAH TAHUN NI",
+        "RUGI TAK GRAB!"
+      ]
+    },
+    {
+      "id": "pg7",
+      "start": 69.7,
+      "end": 72.6,
+      "pills": [
+        "PILIH WARNA DI BEG KUNING"
+      ]
+    }
+  ]
+}
